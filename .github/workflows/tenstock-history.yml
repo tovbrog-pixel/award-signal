@@ -1,0 +1,30 @@
+name: tenstock history
+on:
+  push:
+    paths: ["tenstock/ops/history_trigger.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: {group: tenstock-data, cancel-in-progress: false}
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pandas pyyaml
+      - name: Pull history
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+        run: |
+          STEPS=$(head -1 tenstock/ops/history_trigger.txt)
+          python -m tenstock.ops.history $STEPS 2>&1 | tee tenstock/ops/history_log.txt
+      - name: Commit data
+        run: |
+          git config user.name "Tov Binyamin Brog"
+          git config user.email "283112438+tovbrog-pixel@users.noreply.github.com"
+          git add tenstock/data tenstock/ops/history_log.txt
+          git commit -q -m "History data: $(head -1 tenstock/ops/history_trigger.txt)" || echo "nothing to commit"
+          git pull --rebase -q && git push

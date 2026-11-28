@@ -1,0 +1,122 @@
+"""Build-week history pull (GitHub Actions). Steps can be chosen: python -m tenstock.ops.history prices fred ..."""
+
+from __future__ import annotations
+
+import sys
+import traceback
+
+import pandas as pd
+import yaml
+
+from tenstock import collect, pools
+
+U = yaml.safe_load(open("tenstock/universe.yaml"))
+TEN = [s["ticker"] for s in U["stocks"]]
+NAMES = {s["ticker"]: s["company"] for s in U["stocks"]}
+# Names searched in other companies' filings (distinctive forms)
+XREF_NAME = {"NVDA": "NVIDIA", "MU": "Micron Technology", "VRT": "Vertiv", "LMT": "Lockheed Martin",
+             "KTOS": "Kratos", "AVAV": "AeroVironment", "ISRG": "Intuitive Surgical",
+             "BSX": "Boston Scientific", "XOM": "Exxon", "JPM": "JPMorgan"}
+D = collect.DATA
+
+
+def step_prices():
+    (D / "prices").mkdir(parents=True, exist_ok=True)
+    for t in TEN + ["SPY"]:
+        df = collect.prices(t, "2015-01-01")
+        df.to_csv(D / "prices" / f"{t}.csv")
+        print(t, len(df), df.index.min().date(), df.index.max().date())
+
+
+def step_fred():
+    s = pd.concat({k: collect.fred(k) for k in collect.FRED_SERIES}, axis=1)
+    s.to_csv(D / "fred.csv")
+    print("fred", s.shape)
+
+
+def step_filings():
+    tm = collect.ticker_map()
+    tm.to_csv(D / "sec_tickers.csv", index=False)
+    rows = []
+    for t in TEN:
+        cik = int(tm.loc[tm["ticker"] == t, "cik"].iloc[0])
+        f = collect.filings(cik)
+        f["ticker"] = t
+        rows.append(f)
+        print(t, cik, len(f))
+    pd.concat(rows).to_csv(D / "filings_index.csv", index=False)
+
+
+def step_texts():
+    """Press-release and report text for 8-K, 10-Q and 10-K filings (Form 4 kept as index rows only)."""
+    idx = pd.read_csv(D / "filings_index.csv")
+    idx = idx[idx["form"].isin(["8-K", "10-Q", "10-K"])]
+    out = D / "texts"
+    out.mkdir(exist_ok=True)
+    n = 0
+    for _, r in idx.iterrows():
+        p = out / f"{r['accessionNumber']}.txt"
+        if p.exists():
+            continue
+        try:
+            p.write_text(collect.filing_text(int(r["cik"]), r["accessionNumber"], r["primaryDocument"]))
+            n += 1
+        except Exception as e:
+            print("text", r["accessionNumber"], e)
+    print("texts written", n)
+
+
+def step_xrefs():
+    tm = pd.read_csv(D / "sec_tickers.csv")
+    (D / "xrefs").mkdir(exist_ok=True)
+    for t in TEN:
+        cik = int(tm.loc[tm["ticker"] == t, "cik"].iloc[0])
+        parts = []
+        for y in range(2016, pd.Timestamp.today().year + 1):
+            try:
+                parts.append(collect.crossrefs(XREF_NAME[t], cik, f"{y}-01-01", f"{y}-12-31"))
+            except Exception as e:
+                print("xref", t, y, e)
+        df = pd.concat([p for p in parts if len(p)], ignore_index=True) if parts else pd.DataFrame()
+        df.to_csv(D / "xrefs" / f"{t}.csv", index=False)
+        print(t, "xrefs", len(df))
+
+
+def step_gdelt():
+    end = pd.Timestamp.today().normalize()
+    cols = {}
+    for k, q in collect.GDELT_QUERIES.items():
+        for mode in ("timelinetone", "timelinevol"):
+            parts = []
+            for y in range(2017, end.year + 1):
+                s, e = pd.Timestamp(f"{y}-01-01"), min(pd.Timestamp(f"{y}-12-31"), end)
+                try:
+                    parts.append(collect.gdelt_timeline(q, s, e, mode))
+                except Exception as ex:
+                    print("gdelt", k, y, mode, ex)
+            if parts:
+                ser = pd.concat(parts)
+                cols[f"{k}_{mode[8:]}"] = ser[~ser.index.duplicated(keep="last")]
+    pd.DataFrame(cols).sort_index().to_csv(D / "gdelt.csv")
+    print("gdelt", len(cols))
+
+
+def step_pools():
+    tm = collect.ticker_map()
+    start = (pd.Timestamp.today() - pd.Timedelta(days=120)).strftime("%Y-%m-%d")
+    pl, stats = pools.build(set(TEN), tm, start)
+    yaml.safe_dump({"built": str(pd.Timestamp.today().date()), "pools": pl}, open(D / "pools.yaml", "w"), sort_keys=False)
+    stats.to_csv(D / "pools_stats.csv", index=False)
+
+
+STEPS = {"prices": step_prices, "fred": step_fred, "filings": step_filings, "texts": step_texts,
+         "xrefs": step_xrefs, "gdelt": step_gdelt, "pools": step_pools}
+
+if __name__ == "__main__":
+    D.mkdir(parents=True, exist_ok=True)
+    for name in (sys.argv[1:] or list(STEPS)):
+        print(f"== {name}")
+        try:
+            STEPS[name]()
+        except Exception:
+            traceback.print_exc()
