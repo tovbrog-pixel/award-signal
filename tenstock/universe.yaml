@@ -1,0 +1,41 @@
+# Ten-Stock Learning Portfolio: frozen test universe
+# Frozen 2026-11-28, before any data collection, training or trade.
+# Design: "Ten-Stock Learning Portfolio: Design" (Docs).
+# Any change to this file ends the current record and starts a new version.
+
+frozen_on: 2026-11-28
+first_trade_open: 2026-12-07
+start_cash_usd: 10000
+start_allocation: equal   # 10% per stock at the first open; models adjust from the next trading day
+checkpoints:
+  - {label: 3_months, close: 2027-03-05}
+  - {label: 6_months, close: 2027-06-04}
+  - {label: 9_months, close: 2027-09-03, decides: true}
+
+stocks:
+  - {ticker: NVDA, company: NVIDIA, group: ai_hardware}
+  - {ticker: MU,   company: Micron Technology, group: ai_hardware}
+  - {ticker: VRT,  company: Vertiv Holdings, group: ai_hardware}
+  - {ticker: LMT,  company: Lockheed Martin, group: defense}
+  - {ticker: KTOS, company: Kratos Defense & Security Solutions, group: defense}
+  - {ticker: AVAV, company: AeroVironment, group: defense}
+  - {ticker: ISRG, company: Intuitive Surgical, group: medical_devices}
+  - {ticker: BSX,  company: Boston Scientific, group: medical_devices}
+  - {ticker: XOM,  company: Exxon Mobil, group: world_events}
+  - {ticker: JPM,  company: JPMorgan Chase, group: world_events}
+
+# Random-comparison draws keep this group mix.
+group_mix: {ai_hardware: 3, defense: 3, medical_devices: 2, world_events: 2}
+
+# Comparison pools: 30 to 50 US-listed stocks per group, built from SEC industry
+# codes during the build week and frozen in the same commit as the models.
+pools: pending_build_week
+
+benchmarks:
+  - {name: sp500, ticker: SPY, rule: buy_and_hold}
+  - {name: equal_weight, rule: ten_stocks_10pct_rebalanced_quarterly}
+
+pass_bar:
+  random_portfolios: 1000
+  beat_share_required: 0.95
+  also_beat: [sp500, equal_weight]
