@@ -1,0 +1,231 @@
+"""Daily run (GitHub Actions, 8:30 am ET on trading days):
+update data -> score new items -> set today's targets for arms A and B -> replay all arms
+through the last known open -> write results and, after a checkpoint, the scorecard."""
+
+from __future__ import annotations
+
+import json
+import sys
+import traceback
+
+import numpy as np
+import pandas as pd
+import yaml
+
+from tenstock import collect, compare, models, sim
+from tenstock.ops import store, train
+from tenstock.ops.history import XREF_NAME
+from tenstock.scoring import TEN
+
+D = collect.DATA
+START = pd.Timestamp(store.U["first_trade_open"])
+NEWS_QUERY = {t: f'"{c}"' for t, c in store.NAMES.items()}
+NEWS_QUERY.update({"MU": '"Micron"', "XOM": '"Exxon"', "JPM": '"JPMorgan"', "KTOS": '"Kratos Defense"'})
+
+
+def pool_tickers() -> list:
+    p = D / "pools.yaml"
+    if not p.exists():
+        return []
+    pl = yaml.safe_load(open(p))["pools"]
+    return sorted({t for v in pl.values() for t in v})
+
+
+def update_prices():
+    (D / "prices").mkdir(parents=True, exist_ok=True)
+    for t in TEN + ["SPY"] + pool_tickers():
+        p = D / "prices" / f"{t}.csv"
+        try:
+            old = pd.read_csv(p, index_col=0, parse_dates=True) if p.exists() else None
+            since = (old.index.max() - pd.Timedelta(days=10)).strftime("%Y-%m-%d") if old is not None else "2025-06-01"
+            new = collect.prices(t, since)
+            df = new if old is None else pd.concat([old[old.index < new.index.min()], new])
+            df.to_csv(p)
+        except Exception as e:
+            print("price", t, e)
+
+
+def update_fred():
+    try:
+        pd.concat({k: collect.fred(k) for k in collect.FRED_SERIES}, axis=1).to_csv(D / "fred.csv")
+    except Exception as e:
+        print("fred", e)
+
+
+def update_news():
+    p = D / "news.csv"
+    old = pd.read_csv(p) if p.exists() else pd.DataFrame(columns=["ticker", "title", "source", "link", "available"])
+    rows = []
+    for t, q in NEWS_QUERY.items():
+        try:
+            df = collect.google_news(q)
+            df["ticker"] = t
+            rows.append(df)
+        except Exception as e:
+            print("news", t, e)
+    if rows:
+        new = pd.concat(rows)
+        new["available"] = new["available"].astype(str)
+        allr = pd.concat([old, new[old.columns]]).drop_duplicates(["ticker", "link"], keep="first")
+        allr.to_csv(p, index=False)
+
+
+def update_filings():
+    idx = store.filings_index()
+    tm = pd.read_csv(D / "sec_tickers.csv")
+    fresh = []
+    for t in TEN:
+        cik = int(tm.loc[tm["ticker"] == t, "cik"].iloc[0])
+        try:
+            f = collect.filings(cik, since=(pd.Timestamp.today() - pd.Timedelta(days=30)).strftime("%Y-%m-%d"))
+            f["ticker"] = t
+            fresh.append(f)
+        except Exception as e:
+            print("filings", t, e)
+    if fresh:
+        allf = pd.concat([idx.astype({"available": str}), pd.concat(fresh).astype({"available": str})])
+        allf = allf.drop_duplicates("accessionNumber", keep="first")
+        allf.to_csv(D / "filings_index.csv", index=False)
+        for _, r in pd.concat(fresh).iterrows():
+            if r["form"] in ("8-K", "10-Q", "10-K"):
+                p = D / "texts" / f"{r['accessionNumber']}.txt"
+                if not p.exists():
+                    try:
+                        p.write_text(collect.filing_text(int(r["cik"]), r["accessionNumber"], r["primaryDocument"]))
+                    except Exception as e:
+                        print("text", r["accessionNumber"], e)
+
+
+def update_xrefs():
+    tm = pd.read_csv(D / "sec_tickers.csv")
+    s = (pd.Timestamp.today() - pd.Timedelta(days=14)).strftime("%Y-%m-%d")
+    e = pd.Timestamp.today().strftime("%Y-%m-%d")
+    for t in TEN:
+        p = D / "xrefs" / f"{t}.csv"
+        cik = int(tm.loc[tm["ticker"] == t, "cik"].iloc[0])
+        try:
+            new = collect.crossrefs(XREF_NAME[t], cik, s, e)
+            old = pd.read_csv(p) if p.exists() and p.stat().st_size > 5 else pd.DataFrame()
+            allx = pd.concat([old, new.astype({"available": str, "ciks": str})]) if len(new) else old
+            if len(allx):
+                allx.drop_duplicates(["file_date", "form", "names"]).to_csv(p, index=False)
+        except Exception as ex:
+            print("xref", t, ex)
+
+
+def update_gdelt():
+    p = D / "gdelt.csv"
+    old = pd.read_csv(p, index_col=0, parse_dates=True) if p.exists() else pd.DataFrame()
+    end = pd.Timestamp.today().normalize()
+    start = end - pd.Timedelta(days=30)
+    cols = {}
+    for k, q in collect.GDELT_QUERIES.items():
+        for mode in ("timelinetone", "timelinevol"):
+            try:
+                cols[f"{k}_{mode[8:]}"] = collect.gdelt_timeline(q, start, end, mode)
+            except Exception as e:
+                print("gdelt", k, mode, e)
+    if cols:
+        new = pd.DataFrame(cols)
+        old = old[old.index < new.index.min()] if len(old) else old
+        pd.concat([old, new]).sort_index().to_csv(p)
+
+
+def decide(today: pd.Timestamp) -> None:
+    sess = store.sessions(str(START.date()))
+    if today not in sess or today <= START:
+        print("no decision today", today.date())
+        return
+    feat = train.feature_table(score_missing=True, end=str(today.date()))
+    X, keys = models.windows(feat, pd.DatetimeIndex([today]))
+    if not keys:
+        print("no feature window for", today.date())
+        return
+    tick = [k[1] for k in keys]
+    for arm in ("A", "B"):
+        out = D / "targets" / arm / f"{today.date()}.json"
+        if out.exists():
+            continue
+        out.parent.mkdir(parents=True, exist_ok=True)
+        m = models.MLP.load(store.MODELS / f"{arm}.npz")
+        w = models.target_weights(m, X, tick)
+        json.dump({k: float(v) for k, v in w.items()}, open(out, "w"), indent=1)
+        print(arm, today.date(), {k: round(float(v), 3) for k, v in w.items()})
+
+
+def target_fn_from_files(arm: str):
+    def fn(d, p):
+        f = D / "targets" / arm / f"{d.date()}.json"
+        return json.load(open(f)) if f.exists() else None
+    return fn
+
+
+def market_for(tickers, sess) -> sim.Market:
+    px = store.load_prices(tickers)
+    tb = store.load_fred()["DTB3"]
+    return sim.Market(px, sess, tb)
+
+
+def replay() -> None:
+    sess_all = store.sessions(str(START.date()))
+    px = store.load_prices(TEN + ["SPY"])
+    last_open = min(px[t].index.max() for t in TEN + ["SPY"])
+    sess = sess_all[sess_all <= last_open]
+    if not len(sess):
+        print("trading has not started")
+        return
+    rules = sim.Rules()
+    m = market_for(TEN + ["SPY"], sess)
+    arms = {
+        "model_A": sim.run(m, TEN, target_fn_from_files("A"), rules),
+        "model_B": sim.run(m, TEN, target_fn_from_files("B"), rules),
+        "equal_weight": sim.run(m, TEN, compare.equal_weight_fn(TEN), rules),
+        "sp500": sim.run(m, ["SPY"], None, rules, initial={"SPY": 1.0}),
+    }
+    out = D / "results"
+    out.mkdir(parents=True, exist_ok=True)
+    for k, v in arms.items():
+        v.to_csv(out / f"{k}.csv")
+    pd.DataFrame({k: v["value"] for k, v in arms.items()}).to_csv(out / "values.csv")
+    summary = {"as_of": str(sess[-1].date()), "values": {k: round(float(v["value"].iloc[-1]), 2) for k, v in arms.items()}}
+    for cp in store.U["checkpoints"]:
+        d = pd.Timestamp(cp["close"])
+        card_p = out / f"checkpoint_{cp['label']}.csv"
+        if sess[-1] >= d and not card_p.exists():
+            pl = yaml.safe_load(open(D / "pools.yaml"))["pools"]
+            pool_t = sorted({t for v in pl.values() for t in v})
+            pm = market_for(pool_t, sess[sess <= d])
+            rnd = {}
+            for arm in ("model_A", "model_B"):
+                to = sim.turnover(arms[arm].loc[:d], rules.start_cash)
+                probe = compare.draw_tickers(pl, store.U["group_mix"], np.random.default_rng(0))
+                p = compare.calibrate_p(pm, probe, to, rules)
+                rnd[arm] = compare.random_portfolios(pm, pl, store.U["group_mix"], p, rules, n=1000)
+            card = compare.checkpoint({k: v.loc[:d] for k, v in arms.items()}, None, d)
+            for arm, r in rnd.items():
+                card.loc[arm, "random_beaten"] = compare.share_beaten(float(card.loc[arm, "value"]), r.iloc[-1])
+            card.to_csv(card_p)
+            summary[cp["label"]] = card.round(4).reset_index().to_dict("records")
+    json.dump(summary, open(out / "summary.json", "w"), indent=1)
+    print(json.dumps(summary["values"]))
+
+
+STEPS = {"prices": update_prices, "fred": update_fred, "news": update_news, "filings": update_filings,
+         "xrefs": update_xrefs, "gdelt": update_gdelt}
+
+if __name__ == "__main__":
+    today = pd.Timestamp.now(tz="America/New_York").normalize().tz_localize(None)
+    for name, fn in STEPS.items():
+        try:
+            fn()
+        except Exception:
+            traceback.print_exc()
+    if "--no-decide" not in sys.argv:
+        try:
+            decide(today)
+        except Exception:
+            traceback.print_exc()
+    try:
+        replay()
+    except Exception:
+        traceback.print_exc()

@@ -1,0 +1,30 @@
+name: tenstock train
+on:
+  schedule:
+    - cron: "0 14 * * 6"      # Saturday retrain on data through Friday's close
+  push:
+    paths: ["tenstock/ops/train_trigger.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: {group: tenstock-data, cancel-in-progress: false}
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pandas pyyaml numpy exchange_calendars
+      - name: Train arms A and B
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python -m tenstock.ops.train 2>&1 | tee tenstock/ops/train_log.txt
+      - name: Commit models and score cache
+        run: |
+          git config user.name "Tov Binyamin Brog"
+          git config user.email "283112438+tovbrog-pixel@users.noreply.github.com"
+          git add tenstock/models tenstock/data/scores tenstock/ops/train_log.txt
+          git commit -q -m "Weekly retrain $(TZ=America/New_York date +%F)" || echo "nothing to commit"
+          git pull --rebase -q && git push
