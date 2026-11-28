@@ -1,0 +1,26 @@
+name: tenstock probe
+on:
+  push:
+    paths: ["tenstock/ops/probe_trigger.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Probe sources
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+        run: python tenstock/ops/probe.py
+      - name: Commit result
+        run: |
+          git config user.name "Tov Binyamin Brog"
+          git config user.email "283112438+tovbrog-pixel@users.noreply.github.com"
+          git add tenstock/ops/probe_result.txt
+          git commit -m "Probe result" || echo "nothing to commit"
+          git push

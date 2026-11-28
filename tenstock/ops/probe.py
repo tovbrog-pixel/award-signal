@@ -1,0 +1,28 @@
+"""Reachability probe for the daily-run data sources (run inside GitHub Actions)."""
+import datetime as dt
+import os
+import urllib.request
+
+UA = {"User-Agent": "Mozilla/5.0 (compatible; tenstock-probe)"}
+SEC_UA = {"User-Agent": os.environ.get("SEC_CONTACT") or "tenstock research"}
+TARGETS = [
+    ("yahoo_chart", "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?range=5d&interval=1d&events=div", UA),
+    ("stooq", "https://stooq.com/q/d/l/?s=nvda.us&i=d", UA),
+    ("fred_dtb3", "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3", UA),
+    ("gdelt_doc", "https://api.gdeltproject.org/api/v2/doc/doc?query=Lockheed&mode=artlist&maxrecords=5&format=json", UA),
+    ("google_news_rss", "https://news.google.com/rss/search?q=Kratos+Defense&hl=en-US&gl=US&ceid=US:en", UA),
+    ("sec_submissions", "https://data.sec.gov/submissions/CIK0001045810.json", SEC_UA),
+    ("sec_fulltext", "https://efts.sec.gov/LATEST/search-index?q=%22Vertiv%22&forms=8-K", SEC_UA),
+    ("anthropic", "https://api.anthropic.com/v1/models", {"x-api-key": os.environ.get("ANTHROPIC_API_KEY", ""), "anthropic-version": "2023-06-01"}),
+]
+lines = [f"probe {dt.datetime.utcnow().isoformat()}Z"]
+for name, url, hdr in TARGETS:
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=hdr), timeout=30) as r:
+            body = r.read(400)
+            lines.append(f"{name}: {r.status} {len(body)}B")
+    except Exception as e:
+        lines.append(f"{name}: ERROR {type(e).__name__} {str(e)[:80]}")
+lines.append(f"secrets: anthropic={'yes' if os.environ.get('ANTHROPIC_API_KEY') else 'no'} sec_contact={'yes' if os.environ.get('SEC_CONTACT') else 'no'}")
+open("tenstock/ops/probe_result.txt", "w").write("\n".join(lines) + "\n")
+print("\n".join(lines))
