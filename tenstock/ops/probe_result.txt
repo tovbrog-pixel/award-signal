@@ -1,10 +1,13 @@
-probe 2026-11-28T22:47:59.537846Z
+probe 2026-11-28T23:55:54.892811Z
 yahoo_chart: 200 400B
 stooq: 200 400B
 fred_dtb3: 200 400B
-gdelt_doc: ERROR HTTPError HTTP Error 429: Too Many Requests
+gdelt_doc: 200 400B
 google_news_rss: 200 400B
 sec_submissions: 200 400B
 sec_fulltext: 200 400B
 anthropic: ERROR HTTPError HTTP Error 401: Unauthorized
+run: tenstock probe | in_progress None | started 2026-11-28T23:45:59Z | Probe reports workflow run status and secrets
+run: tenstock history | completed failure | started 2026-11-28T22:51:32Z | Ten-stock data collectors, comparison-pool builder
+run: tenstock probe | completed success | started 2026-11-28T22:47:49Z | Ten-stock simulator, benchmarks and random compari
 secrets: anthropic=no sec_contact=no
