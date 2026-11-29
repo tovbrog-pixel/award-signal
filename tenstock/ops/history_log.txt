@@ -9,3 +9,14 @@ ISRG 1035267 1132
 BSX 885725 1792
 XOM 34088 863
 JPM 19617 1675
+== xrefs
+NVDA xrefs 3213
+MU xrefs 849
+VRT xrefs 449
+LMT xrefs 3349
+KTOS xrefs 282
+AVAV xrefs 259
+ISRG xrefs 636
+BSX xrefs 2588
+XOM xrefs 4213
+JPM xrefs 81818
