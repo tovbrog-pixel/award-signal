@@ -14,7 +14,7 @@ import yaml
 
 from tenstock import collect, compare, models, sim
 from tenstock.ops import store, train
-from tenstock.ops.history import XREF_NAME
+from tenstock.ops.history import CIK, XREF_NAME
 from tenstock.scoring import TEN
 
 D = collect.DATA
@@ -72,10 +72,9 @@ def update_news():
 
 def update_filings():
     idx = store.filings_index()
-    tm = pd.read_csv(D / "sec_tickers.csv")
     fresh = []
     for t in TEN:
-        cik = int(tm.loc[tm["ticker"] == t, "cik"].iloc[0])
+        cik = CIK[t]
         try:
             f = collect.filings(cik, since=(pd.Timestamp.today() - pd.Timedelta(days=30)).strftime("%Y-%m-%d"))
             f["ticker"] = t
@@ -97,12 +96,11 @@ def update_filings():
 
 
 def update_xrefs():
-    tm = pd.read_csv(D / "sec_tickers.csv")
     s = (pd.Timestamp.today() - pd.Timedelta(days=14)).strftime("%Y-%m-%d")
     e = pd.Timestamp.today().strftime("%Y-%m-%d")
     for t in TEN:
         p = D / "xrefs" / f"{t}.csv"
-        cik = int(tm.loc[tm["ticker"] == t, "cik"].iloc[0])
+        cik = CIK[t]
         try:
             new = collect.crossrefs(XREF_NAME[t], cik, s, e)
             old = pd.read_csv(p) if p.exists() and p.stat().st_size > 5 else pd.DataFrame()

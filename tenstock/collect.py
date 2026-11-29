@@ -20,7 +20,7 @@ from pathlib import Path
 
 import pandas as pd
 
-UA = {"User-Agent": "Mozilla/5.0 (compatible; tenstock-research)"}
+UA = {"User-Agent": "tenstock research (award-signal)"}
 SEC_UA = {"User-Agent": os.environ.get("SEC_CONTACT") or "tenstock research", "Accept-Encoding": "identity"}
 DATA = Path(__file__).resolve().parent / "data"
 

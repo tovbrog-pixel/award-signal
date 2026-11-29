@@ -4,7 +4,7 @@ import json
 import os
 import urllib.request
 
-UA = {"User-Agent": "Mozilla/5.0 (compatible; tenstock-probe)"}
+UA = {"User-Agent": "tenstock research (award-signal)"}
 SEC_UA = {"User-Agent": os.environ.get("SEC_CONTACT") or "tenstock research"}
 TARGETS = [
     ("yahoo_chart", "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?range=5d&interval=1d&events=div", UA),

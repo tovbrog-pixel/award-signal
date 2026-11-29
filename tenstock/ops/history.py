@@ -18,6 +18,9 @@ XREF_NAME = {"NVDA": "NVIDIA", "MU": "Micron Technology", "VRT": "Vertiv", "LMT"
              "KTOS": "Kratos", "AVAV": "AeroVironment", "ISRG": "Intuitive Surgical",
              "BSX": "Boston Scientific", "XOM": "Exxon", "JPM": "JPMorgan"}
 D = collect.DATA
+# SEC central index keys (public EDGAR identifiers) for the ten
+CIK = {"NVDA": 1045810, "MU": 723125, "VRT": 1674101, "LMT": 936468, "KTOS": 1069258,
+       "AVAV": 1368622, "ISRG": 1035267, "BSX": 885725, "XOM": 34088, "JPM": 19617}
 
 
 def step_prices():
@@ -35,11 +38,9 @@ def step_fred():
 
 
 def step_filings():
-    tm = collect.ticker_map()
-    tm.to_csv(D / "sec_tickers.csv", index=False)
     rows = []
     for t in TEN:
-        cik = int(tm.loc[tm["ticker"] == t, "cik"].iloc[0])
+        cik = CIK[t]
         f = collect.filings(cik)
         f["ticker"] = t
         rows.append(f)
@@ -67,10 +68,9 @@ def step_texts():
 
 
 def step_xrefs():
-    tm = pd.read_csv(D / "sec_tickers.csv")
     (D / "xrefs").mkdir(exist_ok=True)
     for t in TEN:
-        cik = int(tm.loc[tm["ticker"] == t, "cik"].iloc[0])
+        cik = CIK[t]
         parts = []
         for y in range(2016, pd.Timestamp.today().year + 1):
             try:
