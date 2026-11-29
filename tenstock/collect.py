@@ -206,7 +206,7 @@ def gdelt_timeline(query: str, start: str, end: str, mode: str = "timelinetone")
     url = ("https://api.gdeltproject.org/api/v2/doc/doc?" + urllib.parse.urlencode(
         {"query": query + " sourcelang:english", "mode": mode, "format": "json",
          "startdatetime": s, "enddatetime": e, "timelinesmooth": 0}))
-    j = json.loads(get(url, pause=6.0))
+    j = json.loads(get(url, pause=8.0, tries=3))
     data = j.get("timeline", [{}])[0].get("data", [])
     ser = pd.Series({pd.Timestamp(d["date"][:8]): float(d["value"]) for d in data})
     return ser.sort_index()

@@ -87,22 +87,31 @@ def step_xrefs():
 
 
 def step_gdelt():
+    """Daily tone per query and year, saved after each request so a rerun resumes where it stopped."""
     end = pd.Timestamp.today().normalize()
-    cols = {}
+    part_dir = D / "gdelt_parts"
+    part_dir.mkdir(exist_ok=True)
     for k, q in collect.GDELT_QUERIES.items():
-        for mode in ("timelinetone", "timelinevol"):
-            parts = []
-            for y in range(2017, end.year + 1):
-                s, e = pd.Timestamp(f"{y}-01-01"), min(pd.Timestamp(f"{y}-12-31"), end)
-                try:
-                    parts.append(collect.gdelt_timeline(q, s, e, mode))
-                except Exception as ex:
-                    print("gdelt", k, y, mode, ex)
-            if parts:
-                ser = pd.concat(parts)
-                cols[f"{k}_{mode[8:]}"] = ser[~ser.index.duplicated(keep="last")]
-    pd.DataFrame(cols).sort_index().to_csv(D / "gdelt.csv")
-    print("gdelt", len(cols))
+        for y in range(2017, end.year + 1):
+            p = part_dir / f"{k}_{y}.csv"
+            if p.exists() and y < end.year:
+                continue
+            s, e = pd.Timestamp(f"{y}-01-01"), min(pd.Timestamp(f"{y}-12-31"), end)
+            try:
+                ser = collect.gdelt_timeline(q, s, e, "timelinetone")
+                ser.rename(f"{k}_tone").to_csv(p)
+                print("gdelt", k, y, len(ser))
+            except Exception as ex:
+                print("gdelt", k, y, ex)
+    cols = {}
+    for k in collect.GDELT_QUERIES:
+        parts = [pd.read_csv(f, index_col=0, parse_dates=True).iloc[:, 0] for f in sorted(part_dir.glob(f"{k}_*.csv"))]
+        if parts:
+            ser = pd.concat(parts).sort_index()
+            cols[f"{k}_tone"] = ser[~ser.index.duplicated(keep="last")]
+    if cols:
+        pd.DataFrame(cols).sort_index().to_csv(D / "gdelt.csv")
+    print("gdelt columns", list(cols))
 
 
 def step_pools():
