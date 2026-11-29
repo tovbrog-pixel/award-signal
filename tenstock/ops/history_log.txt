@@ -1,24 +1,62 @@
-== filings
-NVDA 1045810 1117
-MU 723125 963
-VRT 1674101 606
-LMT 936468 822
-KTOS 1069258 1103
-AVAV 1368622 679
-ISRG 1035267 1132
-BSX 885725 1792
-XOM 34088 863
-JPM 19617 1675
-== xrefs
-NVDA xrefs 3213
-MU xrefs 849
-VRT xrefs 449
-LMT xrefs 3349
-KTOS xrefs 282
-AVAV xrefs 259
-ISRG xrefs 636
-BSX xrefs 2588
-XOM xrefs 4213
-JPM xrefs 81818
-== texts
-texts skipped: www.sec.gov requires the SEC_CONTACT secret
+== gdelt
+gdelt oil 2017 HTTP Error 429: Too Many Requests
+gdelt oil 2018 HTTP Error 429: Too Many Requests
+gdelt oil 2019 HTTP Error 429: Too Many Requests
+gdelt oil 2020 HTTP Error 429: Too Many Requests
+gdelt oil 2021 HTTP Error 429: Too Many Requests
+gdelt oil 2022 HTTP Error 429: Too Many Requests
+gdelt oil 2023 HTTP Error 429: Too Many Requests
+gdelt oil 2024 HTTP Error 429: Too Many Requests
+gdelt oil 2025 HTTP Error 429: Too Many Requests
+gdelt oil 2026 306
+gdelt conflict 2017 HTTP Error 429: Too Many Requests
+gdelt conflict 2018 HTTP Error 429: Too Many Requests
+gdelt conflict 2019 365
+gdelt conflict 2020 365
+gdelt conflict 2021 HTTP Error 429: Too Many Requests
+gdelt conflict 2022 HTTP Error 429: Too Many Requests
+gdelt conflict 2023 364
+gdelt conflict 2024 366
+gdelt conflict 2025 HTTP Error 429: Too Many Requests
+gdelt conflict 2026 HTTP Error 429: Too Many Requests
+gdelt sanctions 2017 363
+gdelt sanctions 2018 HTTP Error 429: Too Many Requests
+gdelt sanctions 2019 HTTP Error 429: Too Many Requests
+gdelt sanctions 2020 HTTP Error 429: Too Many Requests
+gdelt sanctions 2021 HTTP Error 429: Too Many Requests
+gdelt sanctions 2022 365
+gdelt sanctions 2023 364
+gdelt sanctions 2024 366
+gdelt sanctions 2025 HTTP Error 429: Too Many Requests
+gdelt sanctions 2026 HTTP Error 429: Too Many Requests
+gdelt fed 2017 363
+gdelt fed 2018 365
+gdelt fed 2019 365
+gdelt fed 2020 HTTP Error 429: Too Many Requests
+gdelt fed 2021 365
+gdelt fed 2022 365
+gdelt fed 2023 HTTP Error 429: Too Many Requests
+gdelt fed 2024 366
+gdelt fed 2025 348
+gdelt fed 2026 306
+gdelt defense_budget 2017 363
+gdelt defense_budget 2018 HTTP Error 429: Too Many Requests
+gdelt defense_budget 2019 365
+gdelt defense_budget 2020 HTTP Error 429: Too Many Requests
+gdelt defense_budget 2021 HTTP Error 429: Too Many Requests
+gdelt defense_budget 2022 HTTP Error 429: Too Many Requests
+gdelt defense_budget 2023 364
+gdelt defense_budget 2024 HTTP Error 429: Too Many Requests
+gdelt defense_budget 2025 HTTP Error 429: Too Many Requests
+gdelt defense_budget 2026 306
+gdelt ai_chips 2017 363
+gdelt ai_chips 2018 HTTP Error 429: Too Many Requests
+gdelt ai_chips 2019 365
+gdelt ai_chips 2020 HTTP Error 429: Too Many Requests
+gdelt ai_chips 2021 365
+gdelt ai_chips 2022 365
+gdelt ai_chips 2023 364
+gdelt ai_chips 2024 366
+gdelt ai_chips 2025 HTTP Error 429: Too Many Requests
+gdelt ai_chips 2026 306
+gdelt columns ['oil_tone', 'conflict_tone', 'sanctions_tone', 'fed_tone', 'defense_budget_tone', 'ai_chips_tone']
