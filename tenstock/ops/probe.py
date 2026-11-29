@@ -32,11 +32,20 @@ if tok:
         runs = json.loads(urllib.request.urlopen(req, timeout=30).read())["workflow_runs"]
         for r in runs:
             lines.append(f"run: {r['name']} | {r['status']} {r.get('conclusion')} | started {r['run_started_at']} | {r['head_commit']['message'][:50]}")
-            if r["name"] == "tenstock history" and r["status"] != "completed":
+            if r["name"] == "tenstock history" and not globals().get("_seen_hist"):
+                globals()["_seen_hist"] = True
                 jr = json.loads(urllib.request.urlopen(urllib.request.Request(r["jobs_url"], headers={"Authorization": f"Bearer {tok}"}), timeout=30).read())
                 for j in jr["jobs"]:
                     for st in j["steps"]:
                         lines.append(f"   step {st['name']}: {st['status']} {st.get('conclusion')}")
+                    try:
+                        lg = urllib.request.urlopen(urllib.request.Request(
+                            f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/actions/jobs/{j['id']}/logs",
+                            headers={"Authorization": f"Bearer {tok}"}), timeout=60).read().decode("utf-8", "ignore")
+                        lines.append("   --- log tail ---")
+                        lines += ["   " + x[:220] for x in lg.splitlines()[-90:]]
+                    except Exception as e:
+                        lines.append(f"   log: ERROR {e}")
     except Exception as e:
         lines.append(f"runs: ERROR {e}")
 lines.append(f"secrets: anthropic={'yes' if os.environ.get('ANTHROPIC_API_KEY') else 'no'} sec_contact={'yes' if os.environ.get('SEC_CONTACT') else 'no'}")
