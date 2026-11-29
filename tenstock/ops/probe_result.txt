@@ -1,27 +1,20 @@
-probe 2026-11-29T03:16:34.500970Z
+probe 2026-11-29T04:20:50.153710Z
 yahoo_chart: 200 400B
-stooq: ERROR URLError <urlopen error timed out>
+stooq: 200 400B
 fred_dtb3: ERROR TimeoutError The read operation timed out
-gdelt_doc: ERROR HTTPError HTTP Error 429: Too Many Requests
+gdelt_doc: 200 400B
 google_news_rss: 200 400B
 sec_submissions: 200 400B
 sec_fulltext: 200 400B
 anthropic: ERROR HTTPError HTTP Error 401: Unauthorized
-run: tenstock probe | in_progress None | started 2026-11-29T03:16:29Z | Probe run status
+run: tenstock history | pending None | started 2026-11-29T04:20:39Z | History: save after each step, skip SEC text pulls
+   cancelled run started 2026-11-29T04:20:39Z
+run: tenstock probe | in_progress None | started 2026-11-29T04:20:39Z | History: save after each step, skip SEC text pulls
+run: tenstock probe | completed success | started 2026-11-29T03:16:29Z | Probe run status
 run: tenstock history | in_progress None | started 2026-11-29T01:53:30Z | History: fixed SEC identifiers for the ten, plain 
-   step Set up job: completed success
-   step Run actions/checkout@v4: completed success
-   step Run actions/setup-python@v5: completed success
-   step Run pip install pandas pyyaml: completed success
-   step Pull history: in_progress None
-   step Commit data: pending None
-   step Post Run actions/setup-python@v5: pending None
-   step Post Run actions/checkout@v4: pending None
-   log: ERROR HTTP Error 404: The specified blob does not exist.
+   cancelled run started 2026-11-29T01:53:30Z
 run: tenstock history | completed success | started 2026-11-29T01:52:03Z | Re-run history: prices fred filings
 run: tenstock probe | completed success | started 2026-11-29T01:50:43Z | Probe: fetch job log without forwarding auth
 run: tenstock probe | completed success | started 2026-11-29T01:49:48Z | Probe: steps and log tail of the latest history ru
 run: tenstock probe | completed success | started 2026-11-29T01:18:57Z | Probe run status
-run: tenstock history | completed failure | started 2026-11-29T00:38:06Z | History job: always commit the log; first steps pr
-run: tenstock probe | completed success | started 2026-11-28T23:45:59Z | Probe reports workflow run status and secrets
 secrets: anthropic=no sec_contact=no
