@@ -32,6 +32,6 @@ jobs:
         run: |
           git config user.name "Tov Binyamin Brog"
           git config user.email "283112438+tovbrog-pixel@users.noreply.github.com"
-          mkdir -p tenstock/data && touch tenstock/data/.keep && git add tenstock/data tenstock/ops/daily_log.txt
+          mkdir -p tenstock/data && touch tenstock/data/.keep && git add -f tenstock/data tenstock/ops/daily_log.txt
           git commit -q -m "Daily run $(TZ=America/New_York date +%F)" || echo "nothing to commit"
           git pull --rebase -q && git push
