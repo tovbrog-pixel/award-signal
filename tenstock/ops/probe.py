@@ -32,6 +32,13 @@ if tok:
         runs = json.loads(urllib.request.urlopen(req, timeout=30).read())["workflow_runs"]
         for r in runs:
             lines.append(f"run: {r['name']} | {r['status']} {r.get('conclusion')} | started {r['run_started_at']} | {r['head_commit']['message'][:50]}")
+            if r["name"] == "tenstock history" and r["status"] != "completed" and os.path.exists("tenstock/ops/cancel_history.txt"):
+                try:
+                    urllib.request.urlopen(urllib.request.Request(r["cancel_url"], method="POST",
+                        headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"}), timeout=30)
+                    lines.append(f"   cancelled run started {r['run_started_at']}")
+                except Exception as e:
+                    lines.append(f"   cancel failed: {e}")
             if r["name"] == "tenstock history" and not globals().get("_seen_hist"):
                 globals()["_seen_hist"] = True
                 jr = json.loads(urllib.request.urlopen(urllib.request.Request(r["jobs_url"], headers={"Authorization": f"Bearer {tok}"}), timeout=30).read())

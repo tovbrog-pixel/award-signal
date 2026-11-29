@@ -1,2 +1,2 @@
-filings texts xrefs gdelt
-# Sun Nov 29 01:53:26 UTC 2026
+filings xrefs gdelt texts
+# Sun Nov 29 04:20:35 UTC 2026

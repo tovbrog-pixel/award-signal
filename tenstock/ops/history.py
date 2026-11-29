@@ -50,6 +50,10 @@ def step_filings():
 
 def step_texts():
     """Press-release and report text for 8-K, 10-Q and 10-K filings (Form 4 kept as index rows only)."""
+    import os
+    if not os.environ.get("SEC_CONTACT"):
+        print("texts skipped: www.sec.gov requires the SEC_CONTACT secret")
+        return
     idx = pd.read_csv(D / "filings_index.csv")
     idx = idx[idx["form"].isin(["8-K", "10-Q", "10-K"])]
     out = D / "texts"
@@ -102,6 +106,10 @@ def step_gdelt():
 
 
 def step_pools():
+    import os
+    if not os.environ.get("SEC_CONTACT"):
+        print("pools skipped: www.sec.gov requires the SEC_CONTACT secret")
+        return
     tm = collect.ticker_map()
     start = (pd.Timestamp.today() - pd.Timedelta(days=120)).strftime("%Y-%m-%d")
     pl, stats = pools.build(set(TEN), tm, start)

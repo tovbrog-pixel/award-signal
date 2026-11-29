@@ -26,7 +26,9 @@ DATA = Path(__file__).resolve().parent / "data"
 
 
 def get(url: str, headers: dict = UA, tries: int = 5, pause: float = 0.0) -> bytes:
-    """GET with backoff on 429 and 5xx."""
+    """GET with backoff on 429 and 5xx. www.sec.gov without a declared contact is not retried."""
+    if "www.sec.gov" in url and not os.environ.get("SEC_CONTACT"):
+        tries = 1
     for k in range(tries):
         try:
             if pause:

@@ -19,8 +19,16 @@ jobs:
         env:
           SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
         run: |
-          STEPS=$(head -1 tenstock/ops/history_trigger.txt)
-          python -m tenstock.ops.history $STEPS 2>&1 | tee tenstock/ops/history_log.txt
+          git config user.name "Tov Binyamin Brog"
+          git config user.email "283112438+tovbrog-pixel@users.noreply.github.com"
+          : > tenstock/ops/history_log.txt
+          for S in $(head -1 tenstock/ops/history_trigger.txt); do
+            timeout 100m python -m tenstock.ops.history $S 2>&1 | tail -400 >> tenstock/ops/history_log.txt
+            mkdir -p tenstock/data && touch tenstock/data/.keep
+            git add -f tenstock/data tenstock/ops/history_log.txt
+            git commit -q -m "History data: $S" || true
+            git pull --rebase -q && git push -q || true
+          done
       - name: Commit data
         if: always()
         run: |
