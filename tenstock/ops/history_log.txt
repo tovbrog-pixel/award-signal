@@ -20,3 +20,5 @@ ISRG xrefs 636
 BSX xrefs 2588
 XOM xrefs 4213
 JPM xrefs 81818
+== texts
+texts skipped: www.sec.gov requires the SEC_CONTACT secret
