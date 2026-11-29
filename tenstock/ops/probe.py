@@ -39,11 +39,20 @@ if tok:
                     for st in j["steps"]:
                         lines.append(f"   step {st['name']}: {st['status']} {st.get('conclusion')}")
                     try:
-                        lg = urllib.request.urlopen(urllib.request.Request(
-                            f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/actions/jobs/{j['id']}/logs",
-                            headers={"Authorization": f"Bearer {tok}"}), timeout=60).read().decode("utf-8", "ignore")
+                        class NoRedirect(urllib.request.HTTPRedirectHandler):
+                            def redirect_request(self, *a, **k):
+                                return None
+                        op = urllib.request.build_opener(NoRedirect)
+                        try:
+                            op.open(urllib.request.Request(
+                                f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/actions/jobs/{j['id']}/logs",
+                                headers={"Authorization": f"Bearer {tok}"}), timeout=60)
+                            loc = None
+                        except urllib.error.HTTPError as he:
+                            loc = he.headers.get("Location")
+                        lg = urllib.request.urlopen(loc, timeout=60).read().decode("utf-8", "ignore") if loc else ""
                         lines.append("   --- log tail ---")
-                        lines += ["   " + x[:220] for x in lg.splitlines()[-90:]]
+                        lines += ["   " + x[:220] for x in lg.splitlines() if 'Commit data' in x or 'git' in x.lower() or 'error' in x.lower() or 'fatal' in x.lower() or 'reject' in x.lower()][-60:]
                     except Exception as e:
                         lines.append(f"   log: ERROR {e}")
     except Exception as e:
