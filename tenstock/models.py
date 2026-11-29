@@ -148,7 +148,9 @@ def train(X: np.ndarray, y: np.ndarray, arm: str, epochs: int = 30, lr: float = 
     if best_state:
         m.W, m.b = best_state
     m.y_scale = ys
-    return m, {"val_mse": best, "epochs": len(hist), "n_train": int(len(yt)), "n_weights": m.n_weights()}
+    zero = float(np.mean(yv ** 2)) if n_val else 0.0  # error of always predicting zero excess return
+    return m, {"val_mse": best, "val_mse_zero": zero, "skill": (1 - best / zero) if zero else 0.0,
+               "epochs": len(hist), "n_train": int(len(yt)), "n_weights": m.n_weights()}
 
 
 def target_weights(m: MLP, X_today: np.ndarray, tickers: list) -> dict:
