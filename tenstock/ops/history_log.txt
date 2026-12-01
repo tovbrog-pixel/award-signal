@@ -1,38 +1,27 @@
 == gdelt
-gdelt oil 2017 HTTP Error 429: Too Many Requests
+gdelt oil 2017 363
 gdelt oil 2018 HTTP Error 429: Too Many Requests
 gdelt oil 2019 HTTP Error 429: Too Many Requests
-gdelt oil 2020 365
-gdelt oil 2021 HTTP Error 429: Too Many Requests
-gdelt oil 2022 365
+gdelt oil 2021 365
 gdelt oil 2023 HTTP Error 429: Too Many Requests
-gdelt oil 2024 366
-gdelt oil 2025 348
-gdelt oil 2026 307
+gdelt oil 2026 HTTP Error 429: Too Many Requests
 gdelt conflict 2017 HTTP Error 429: Too Many Requests
 gdelt conflict 2018 HTTP Error 429: Too Many Requests
 gdelt conflict 2021 HTTP Error 429: Too Many Requests
-gdelt conflict 2022 365
 gdelt conflict 2025 HTTP Error 429: Too Many Requests
 gdelt conflict 2026 HTTP Error 429: Too Many Requests
-gdelt sanctions 2018 HTTP Error 429: Too Many Requests
+gdelt sanctions 2018 365
 gdelt sanctions 2019 HTTP Error 429: Too Many Requests
-gdelt sanctions 2020 365
-gdelt sanctions 2021 HTTP Error 429: Too Many Requests
-gdelt sanctions 2025 348
+gdelt sanctions 2021 365
 gdelt sanctions 2026 HTTP Error 429: Too Many Requests
 gdelt fed 2020 HTTP Error 429: Too Many Requests
 gdelt fed 2023 HTTP Error 429: Too Many Requests
-gdelt fed 2026 307
+gdelt fed 2026 HTTP Error 429: Too Many Requests
 gdelt defense_budget 2018 HTTP Error 429: Too Many Requests
 gdelt defense_budget 2020 HTTP Error 429: Too Many Requests
 gdelt defense_budget 2021 HTTP Error 429: Too Many Requests
-gdelt defense_budget 2022 365
-gdelt defense_budget 2024 366
-gdelt defense_budget 2025 348
 gdelt defense_budget 2026 HTTP Error 429: Too Many Requests
-gdelt ai_chips 2018 HTTP Error 429: Too Many Requests
+gdelt ai_chips 2018 365
 gdelt ai_chips 2020 HTTP Error 429: Too Many Requests
-gdelt ai_chips 2025 348
 gdelt ai_chips 2026 HTTP Error 429: Too Many Requests
 gdelt columns ['oil_tone', 'conflict_tone', 'sanctions_tone', 'fed_tone', 'defense_budget_tone', 'ai_chips_tone']
