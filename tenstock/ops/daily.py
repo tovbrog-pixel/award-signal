@@ -129,26 +129,36 @@ def update_gdelt():
         pd.concat([old, new]).sort_index().to_csv(p)
 
 
-def decide(today: pd.Timestamp) -> None:
-    sess = store.sessions(str(START.date()))
-    if today not in sess or today <= START:
-        print("no decision today", today.date())
+def next_session(now_et: pd.Timestamp) -> pd.Timestamp | None:
+    """First session whose 9:30 ET open is still ahead of now."""
+    sess = store.sessions(str((now_et - pd.Timedelta(days=1)).date()), str((now_et + pd.Timedelta(days=12)).date()))
+    for d in sess:
+        if d + pd.Timedelta(hours=9, minutes=30) > now_et.tz_localize(None):
+            return d
+    return None
+
+
+def decide(now_et: pd.Timestamp) -> None:
+    """Set targets for the next session not yet opened. Runs may come late or early (GitHub
+    delays scheduled runs); any run before that open rewrites the targets with everything
+    published before the 8:30 ET cutoff, so the last run before the open wins."""
+    day = next_session(now_et)
+    if day is None or day <= START:
+        print("no decision: next session", day)
         return
-    feat = train.feature_table(score_missing=True, end=str(today.date()))
-    X, keys = models.windows(feat, pd.DatetimeIndex([today]))
+    feat = train.feature_table(score_missing=True, end=str(day.date()))
+    X, keys = models.windows(feat, pd.DatetimeIndex([day]))
     if not keys:
-        print("no feature window for", today.date())
+        print("no feature window for", day.date())
         return
     tick = [k[1] for k in keys]
     for arm in ("A", "B"):
-        out = D / "targets" / arm / f"{today.date()}.json"
-        if out.exists():
-            continue
+        out = D / "targets" / arm / f"{day.date()}.json"
         out.parent.mkdir(parents=True, exist_ok=True)
         m = models.MLP.load(store.MODELS / f"{arm}.npz")
         w = models.target_weights(m, X, tick)
         json.dump({k: float(v) for k, v in w.items()}, open(out, "w"), indent=1)
-        print(arm, today.date(), {k: round(float(v), 3) for k, v in w.items()})
+        print(arm, day.date(), "set at", now_et.strftime("%Y-%m-%d %H:%M ET"), {k: round(float(v), 3) for k, v in w.items()})
 
 
 def target_fn_from_files(arm: str):
@@ -212,7 +222,7 @@ STEPS = {"prices": update_prices, "fred": update_fred, "news": update_news, "fil
          "xrefs": update_xrefs, "gdelt": update_gdelt}
 
 if __name__ == "__main__":
-    today = pd.Timestamp.now(tz="America/New_York").normalize().tz_localize(None)
+    now_et = pd.Timestamp.now(tz="America/New_York")
     for name, fn in STEPS.items():
         try:
             fn()
@@ -220,7 +230,7 @@ if __name__ == "__main__":
             traceback.print_exc()
     if "--no-decide" not in sys.argv:
         try:
-            decide(today)
+            decide(now_et)
         except Exception:
             traceback.print_exc()
     try:
