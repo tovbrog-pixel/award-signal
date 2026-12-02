@@ -2,6 +2,8 @@ name: tenstock daily
 on:
   schedule:
     - cron: "41 */3 * * *"    # every 3 hours; GitHub delays scheduled runs, so the run decides for the next unopened session
+  push:
+    paths: ["tenstock/ops/daily_trigger.txt"]
   workflow_dispatch:
 permissions:
   contents: write
