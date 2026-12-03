@@ -112,21 +112,20 @@ def update_xrefs():
 
 
 def update_gdelt():
-    p = D / "gdelt.csv"
-    old = pd.read_csv(p, index_col=0, parse_dates=True) if p.exists() else pd.DataFrame()
+    """Last 30 days of tone per query, kept in its own file so it never collides with the history job."""
+    p = D / "gdelt_live.csv"
     end = pd.Timestamp.today().normalize()
-    start = end - pd.Timedelta(days=30)
     cols = {}
     for k, q in collect.GDELT_QUERIES.items():
-        for mode in ("timelinetone", "timelinevol"):
-            try:
-                cols[f"{k}_{mode[8:]}"] = collect.gdelt_timeline(q, start, end, mode)
-            except Exception as e:
-                print("gdelt", k, mode, e)
+        try:
+            cols[f"{k}_tone"] = collect.gdelt_timeline(q, end - pd.Timedelta(days=30), end, "timelinetone")
+        except Exception as e:
+            print("gdelt", k, e)
     if cols:
         new = pd.DataFrame(cols)
-        old = old[old.index < new.index.min()] if len(old) else old
-        pd.concat([old, new]).sort_index().to_csv(p)
+        old = pd.read_csv(p, index_col=0, parse_dates=True) if p.exists() else pd.DataFrame()
+        allg = pd.concat([old[old.index < new.index.min()] if len(old) else old, new]).sort_index()
+        allg.to_csv(p)
 
 
 def next_session(now_et: pd.Timestamp) -> pd.Timestamp | None:

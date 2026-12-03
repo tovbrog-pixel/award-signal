@@ -27,4 +27,4 @@ jobs:
           git config user.email "283112438+tovbrog-pixel@users.noreply.github.com"
           mkdir -p tenstock/models tenstock/data/scores && touch tenstock/models/.keep tenstock/data/scores/.keep && git add -f tenstock/models tenstock/data/scores tenstock/ops/train_log.txt
           git commit -q -m "Weekly retrain $(TZ=America/New_York date +%F)" || echo "nothing to commit"
-          git pull --rebase -q && git push
+          git pull --rebase -X theirs -q && git push

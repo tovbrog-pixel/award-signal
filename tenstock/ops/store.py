@@ -38,8 +38,12 @@ def load_fred() -> pd.DataFrame:
 
 
 def load_gdelt() -> pd.DataFrame:
-    p = D / "gdelt.csv"
-    return pd.read_csv(p, index_col=0, parse_dates=True) if p.exists() else pd.DataFrame()
+    """History file plus the daily run's live file (live values win on overlapping days)."""
+    parts = [pd.read_csv(D / f, index_col=0, parse_dates=True) for f in ("gdelt.csv", "gdelt_live.csv") if (D / f).exists()]
+    if not parts:
+        return pd.DataFrame()
+    g = pd.concat(parts)
+    return g[~g.index.duplicated(keep="last")].sort_index()
 
 
 def load_xrefs() -> dict:

@@ -27,7 +27,7 @@ jobs:
             mkdir -p tenstock/data && touch tenstock/data/.keep
             git add -f tenstock/data tenstock/ops/history_log.txt
             git commit -q -m "History data: $S" || true
-            git pull --rebase -q && git push -q || true
+            git pull --rebase -X theirs -q && git push -q || true
           done
       - name: Commit data
         if: always()
@@ -36,4 +36,4 @@ jobs:
           git config user.email "283112438+tovbrog-pixel@users.noreply.github.com"
           mkdir -p tenstock/data && touch tenstock/data/.keep && git add -f tenstock/data tenstock/ops/history_log.txt
           git commit -q -m "History data: $(head -1 tenstock/ops/history_trigger.txt)" || echo "nothing to commit"
-          git pull --rebase -q && git push
+          git pull --rebase -X theirs -q && git push
