@@ -1,27 +1,155 @@
-probe 2026-12-02T13:01:39.643687Z
+probe 2026-12-03T13:02:05.307425Z
 yahoo_chart: 200 400B
-stooq: 200 400B
+stooq: ERROR URLError <urlopen error timed out>
 fred_dtb3: ERROR TimeoutError The read operation timed out
 gdelt_doc: ERROR HTTPError HTTP Error 429: Too Many Requests
 google_news_rss: 200 400B
 sec_submissions: 200 400B
 sec_fulltext: 200 400B
 anthropic: ERROR HTTPError HTTP Error 401: Unauthorized
-run: tenstock probe | in_progress None | started 2026-12-02T13:01:23Z | Resume GDELT history; probe
-run: tenstock history | in_progress None | started 2026-12-02T13:01:23Z | Resume GDELT history; probe
+run: tenstock probe | in_progress None | started 2026-12-03T13:01:55Z | Probe reports the latest daily run; daily commit s
+run: tenstock daily | completed failure | started 2026-12-02T13:15:15Z | Daily run can also start from a pushed trigger fil
+   step Set up job: completed success
+   step Run actions/checkout@v4: completed success
+   step Run actions/setup-python@v5: completed success
+   step Run pip install pandas pyyaml numpy exchange_calendars: completed success
+   step Daily run: completed success
+   step Commit: completed failure
+   step Post Run actions/setup-python@v5: completed skipped
+   step Post Run actions/checkout@v4: completed success
+   step Complete job: completed success
+   --- log tail ---
+   2026-12-02T13:22:26.7404580Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+   2026-12-02T13:22:27.1566902Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+   2026-12-02T13:22:27.1591151Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.ht
+   2026-12-02T13:22:27.1766044Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+   2026-12-02T13:22:27.1789462Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+   2026-12-02T13:22:27.1959126Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+   2026-12-02T13:22:27.1988618Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +3fd4ea1e704c750256c5f198b0ac64a2c75937dd:refs/remotes/origin/main
+   2026-12-02T13:22:28.1253430Z From https://github.com/tovbrog-pixel/award-signal
+   2026-12-02T13:22:28.1269503Z [command]/usr/bin/git sparse-checkout disable
+   2026-12-02T13:22:28.1318611Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+   2026-12-02T13:22:28.1343554Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+   2026-12-02T13:22:28.1913056Z [command]/usr/bin/git log -1 --format=%H
+   2026-12-02T13:42:38.5465203Z text 0001045810-26-000090 HTTP Error 403: Forbidden
+   2026-12-02T13:42:38.5465920Z text 0001045810-26-000088 HTTP Error 403: Forbidden
+   2026-12-02T13:42:38.5466238Z text 0001045810-26-000082 HTTP Error 403: Forbidden
+   2026-12-02T13:42:38.5466551Z text 0001104659-26-123389 HTTP Error 403: Forbidden
+   2026-12-02T13:42:38.5466915Z text 0001628280-26-073564 HTTP Error 403: Forbidden
+   2026-12-02T13:42:38.5467292Z text 0001069258-26-000088 HTTP Error 403: Forbidden
+   2026-12-02T13:42:38.5467678Z text 0001069258-26-000085 HTTP Error 403: Forbidden
+   2026-12-02T13:42:38.5468005Z text 0001104659-26-122416 HTTP Error 403: Forbidden
+   2026-12-02T13:42:38.5468342Z text 0001035267-26-000074 HTTP Error 403: Forbidden
+   2026-12-02T13:42:38.5469070Z text 0000885725-26-000079 HTTP Error 403: Forbidden
+   2026-12-02T13:42:38.5469463Z text 0000885725-26-000076 HTTP Error 403: Forbidden
+   2026-12-02T13:42:38.5469820Z text 0000885725-26-000073 HTTP Error 403: Forbidden
+   2026-12-02T13:42:38.5470166Z text 0000885725-26-000070 HTTP Error 403: Forbidden
+   2026-12-02T13:42:38.5470488Z text 0000019617-26-000407 HTTP Error 403: Forbidden
+   2026-12-02T13:42:38.5470931Z text 0001628280-26-069523 HTTP Error 403: Forbidden
+   2026-12-02T13:42:38.5471306Z gdelt oil timelinetone HTTP Error 429: Too Many Requests
+   2026-12-02T13:42:38.5471701Z gdelt oil timelinevol HTTP Error 429: Too Many Requests
+   2026-12-02T13:42:38.5472145Z gdelt conflict timelinevol HTTP Error 429: Too Many Requests
+   2026-12-02T13:42:38.5472631Z gdelt sanctions timelinevol HTTP Error 429: Too Many Requests
+   2026-12-02T13:42:38.5473159Z gdelt fed timelinetone HTTP Error 429: Too Many Requests
+   2026-12-02T13:42:38.5473681Z gdelt defense_budget timelinevol HTTP Error 429: Too Many Requests
+   2026-12-02T13:42:38.5474198Z gdelt ai_chips timelinetone HTTP Error 429: Too Many Requests
+   2026-12-02T13:42:38.6118473Z ##[group]Run git config user.name "Tov Binyamin Brog"
+   2026-12-02T13:42:38.6119425Z [36;1mgit config user.name "Tov Binyamin Brog"[0m
+   2026-12-02T13:42:38.6119872Z [36;1mgit config user.email "283112438+tovbrog-pixel@users.noreply.github.com"[0m
+   2026-12-02T13:42:38.6120482Z [36;1mmkdir -p tenstock/data && touch tenstock/data/.keep && git add -f tenstock/data tenstock/ops/daily_log.txt[0m
+   2026-12-02T13:42:38.6120993Z [36;1mgit commit -q -m "Daily run $(TZ=America/New_York date +%F)" || echo "nothing to commit"[0m
+   2026-12-02T13:42:38.6121501Z [36;1mgit pull --rebase -q && git push[0m
+   2026-12-02T13:42:39.2587882Z error: could not apply 924d16a... Daily run 2026-12-02
+   2026-12-02T13:42:39.2589454Z hint: "git add/rm <conflicted_files>", then run "git rebase --continue".
+   2026-12-02T13:42:39.2589973Z hint: You can instead skip this commit: run "git rebase --skip".
+   2026-12-02T13:42:39.2590377Z hint: To abort and get back to the state before "git rebase", run "git rebase --abort".
+   2026-12-02T13:42:39.2590820Z hint: Disable this message with "git config set advice.mergeConflict false"
+   2026-12-02T13:42:39.2608145Z ##[error]Process completed with exit code 1.
+   2026-12-02T13:42:39.3410506Z [command]/usr/bin/git version
+   2026-12-02T13:42:39.3444970Z git version 2.56.1
+   2026-12-02T13:42:39.3475873Z Temporarily overriding HOME='/home/runner/work/_temp/471ec012-7185-4c26-b030-3684a898e479' before making global git config changes
+   2026-12-02T13:42:39.3476495Z Adding repository directory to the temporary git global config as a safe directory
+   2026-12-02T13:42:39.3480886Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/award-signal/award-signal
+   2026-12-02T13:42:39.3512395Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+   2026-12-02T13:42:39.3538284Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+   2026-12-02T13:42:39.3733392Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+   2026-12-02T13:42:39.3749391Z http.https://github.com/.extraheader
+   2026-12-02T13:42:39.3756277Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+   2026-12-02T13:42:39.3778582Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.ht
+   2026-12-02T13:42:39.3975242Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+   2026-12-02T13:42:39.3998631Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+   2026-12-02T13:42:39.4526349Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see:
+run: tenstock daily | completed cancelled | started 2026-12-02T13:03:08Z | Daily run can also start from a pushed trigger fil
+run: tenstock probe | completed success | started 2026-12-02T13:01:23Z | Resume GDELT history; probe
+run: tenstock history | completed success | started 2026-12-02T13:01:23Z | Resume GDELT history; probe
    step Set up job: completed success
    step Run actions/checkout@v4: completed success
    step Run actions/setup-python@v5: completed success
    step Run pip install pandas pyyaml: completed success
-   step Pull history: in_progress None
-   step Commit data: pending None
-   step Post Run actions/setup-python@v5: pending None
-   step Post Run actions/checkout@v4: pending None
-   log: ERROR HTTP Error 404: The specified blob does not exist.
+   step Pull history: completed success
+   step Commit data: completed success
+   step Post Run actions/setup-python@v5: completed success
+   step Post Run actions/checkout@v4: completed success
+   step Complete job: completed success
+   --- log tail ---
+   2026-12-02T13:01:28.3189136Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+   2026-12-02T13:01:28.3190856Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+   2026-12-02T13:01:28.3192813Z ##[group]GITHUB_TOKEN Permissions
+   2026-12-02T13:01:29.2168430Z   ssh-user: git
+   2026-12-02T13:01:29.5344002Z ##[group]Getting Git version info
+   2026-12-02T13:01:29.5347731Z [command]/usr/bin/git version
+   2026-12-02T13:01:29.5348598Z git version 2.56.1
+   2026-12-02T13:01:29.5358660Z Temporarily overriding HOME='/home/runner/work/_temp/4c902771-26a6-4665-b3fb-6db45f90666f' before making global git config changes
+   2026-12-02T13:01:29.5365011Z Adding repository directory to the temporary git global config as a safe directory
+   2026-12-02T13:01:29.5367046Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/award-signal/award-signal
+   2026-12-02T13:01:29.5457340Z [command]/usr/bin/git init /home/runner/work/award-signal/award-signal
+   2026-12-02T13:01:29.5563736Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+   2026-12-02T13:01:29.5569255Z hint: 	git config --global init.defaultBranch <name>
+   2026-12-02T13:01:29.5576441Z hint: 	git branch -m <name>
+   2026-12-02T13:01:29.5578255Z hint: Disable this message with "git config set advice.defaultBranchName false"
+   2026-12-02T13:01:29.5579910Z Initialized empty Git repository in /home/runner/work/award-signal/award-signal/.git/
+   2026-12-02T13:01:29.5588547Z [command]/usr/bin/git remote add origin https://github.com/tovbrog-pixel/award-signal
+   2026-12-02T13:01:29.5656925Z [command]/usr/bin/git config --local gc.auto 0
+   2026-12-02T13:01:29.5741497Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+   2026-12-02T13:01:29.5810094Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+   2026-12-02T13:01:29.6439233Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+   2026-12-02T13:01:29.6488661Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.ht
+   2026-12-02T13:01:29.6943463Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+   2026-12-02T13:01:29.6976661Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+   2026-12-02T13:01:29.7287264Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+   2026-12-02T13:01:29.7341106Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +9a0ca277c4a8c9fcec2bc05b446020a12b67db01:refs/remotes/origin/main
+   2026-12-02T13:01:30.6569273Z From https://github.com/tovbrog-pixel/award-signal
+   2026-12-02T13:01:30.6590376Z [command]/usr/bin/git sparse-checkout disable
+   2026-12-02T13:01:30.6641750Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+   2026-12-02T13:01:30.6682158Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+   2026-12-02T13:01:30.7395859Z [command]/usr/bin/git log -1 --format=%H
+   2026-12-02T13:01:39.7237419Z ##[group]Run git config user.name "Tov Binyamin Brog"
+   2026-12-02T13:01:39.7237821Z [36;1mgit config user.name "Tov Binyamin Brog"[0m
+   2026-12-02T13:01:39.7238234Z [36;1mgit config user.email "283112438+tovbrog-pixel@users.noreply.github.com"[0m
+   2026-12-02T13:01:39.7240383Z [36;1m  git add -f tenstock/data tenstock/ops/history_log.txt[0m
+   2026-12-02T13:01:39.7240954Z [36;1m  git commit -q -m "History data: $S" || true[0m
+   2026-12-02T13:01:39.7241283Z [36;1m  git pull --rebase -q && git push -q || true[0m
+   2026-12-02T13:22:11.1805807Z ##[group]Run git config user.name "Tov Binyamin Brog"
+   2026-12-02T13:22:11.1806233Z [36;1mgit config user.name "Tov Binyamin Brog"[0m
+   2026-12-02T13:22:11.1806659Z [36;1mgit config user.email "283112438+tovbrog-pixel@users.noreply.github.com"[0m
+   2026-12-02T13:22:11.1807281Z [36;1mmkdir -p tenstock/data && touch tenstock/data/.keep && git add -f tenstock/data tenstock/ops/history_log.txt[0m
+   2026-12-02T13:22:11.1812799Z [36;1mgit commit -q -m "History data: $(head -1 tenstock/ops/history_trigger.txt)" || echo "nothing to commit"[0m
+   2026-12-02T13:22:11.1813322Z [36;1mgit pull --rebase -q && git push[0m
+   2026-12-02T13:22:12.2347462Z [command]/usr/bin/git version
+   2026-12-02T13:22:12.2488345Z git version 2.56.1
+   2026-12-02T13:22:12.2554354Z Temporarily overriding HOME='/home/runner/work/_temp/f1a61d1f-1104-4a9e-929c-425bd4969e89' before making global git config changes
+   2026-12-02T13:22:12.2558950Z Adding repository directory to the temporary git global config as a safe directory
+   2026-12-02T13:22:12.2563960Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/award-signal/award-signal
+   2026-12-02T13:22:12.2633813Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+   2026-12-02T13:22:12.2761687Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+   2026-12-02T13:22:12.3188904Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+   2026-12-02T13:22:12.3228936Z http.https://github.com/.extraheader
+   2026-12-02T13:22:12.3256108Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+   2026-12-02T13:22:12.3295374Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.ht
+   2026-12-02T13:22:12.3626555Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+   2026-12-02T13:22:12.3682212Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+   2026-12-02T13:22:12.4491243Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see:
 run: tenstock history | completed success | started 2026-12-01T13:02:33Z | Resume GDELT history; probe
 run: tenstock probe | completed success | started 2026-12-01T13:02:33Z | Resume GDELT history; probe
 run: tenstock daily | completed success | started 2026-12-01T04:10:04Z | History data: gdelt
-run: tenstock daily | completed success | started 2026-12-01T03:02:35Z | History data: gdelt
-run: tenstock probe | completed success | started 2026-11-30T13:01:15Z | Resume GDELT history; probe secrets
-run: tenstock history | completed success | started 2026-11-30T13:01:15Z | Resume GDELT history; probe secrets
 secrets: anthropic=no sec_contact=no
