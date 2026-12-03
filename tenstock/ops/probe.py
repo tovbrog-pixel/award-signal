@@ -39,8 +39,8 @@ if tok:
                     lines.append(f"   cancelled run started {r['run_started_at']}")
                 except Exception as e:
                     lines.append(f"   cancel failed: {e}")
-            if r["name"] == "tenstock history" and not globals().get("_seen_hist"):
-                globals()["_seen_hist"] = True
+            if r["name"] in ("tenstock history", "tenstock daily") and not globals().get("_seen_" + r["name"]):
+                globals()["_seen_" + r["name"]] = True
                 jr = json.loads(urllib.request.urlopen(urllib.request.Request(r["jobs_url"], headers={"Authorization": f"Bearer {tok}"}), timeout=30).read())
                 for j in jr["jobs"]:
                     for st in j["steps"]:
