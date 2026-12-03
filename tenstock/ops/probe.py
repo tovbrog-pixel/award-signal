@@ -59,7 +59,7 @@ if tok:
                             loc = he.headers.get("Location")
                         lg = urllib.request.urlopen(loc, timeout=60).read().decode("utf-8", "ignore") if loc else ""
                         lines.append("   --- log tail ---")
-                        lines += ["   " + x[:220] for x in lg.splitlines() if 'Commit data' in x or 'git' in x.lower() or 'error' in x.lower() or 'fatal' in x.lower() or 'reject' in x.lower()][-60:]
+                        lines += ["   " + x[:220] for x in lg.splitlines()[-45:]]
                     except Exception as e:
                         lines.append(f"   log: ERROR {e}")
     except Exception as e:
