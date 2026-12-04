@@ -1,15 +1,12 @@
 == gdelt
 gdelt oil 2018 HTTP Error 429: Too Many Requests
-gdelt oil 2023 364
 gdelt oil 2026 HTTP Error 429: Too Many Requests
-gdelt conflict 2017 363
-gdelt conflict 2025 HTTP Error 429: Too Many Requests
-gdelt conflict 2026 310
+gdelt conflict 2025 348
+gdelt conflict 2026 HTTP Error 429: Too Many Requests
 gdelt sanctions 2019 HTTP Error 429: Too Many Requests
 gdelt sanctions 2026 HTTP Error 429: Too Many Requests
-gdelt fed 2020 365
 gdelt fed 2026 HTTP Error 429: Too Many Requests
-gdelt defense_budget 2026 310
-gdelt ai_chips 2020 HTTP Error 429: Too Many Requests
-gdelt ai_chips 2026 HTTP Error 429: Too Many Requests
+gdelt defense_budget 2026 HTTP Error 429: Too Many Requests
+gdelt ai_chips 2020 365
+gdelt ai_chips 2026 311
 gdelt columns ['oil_tone', 'conflict_tone', 'sanctions_tone', 'fed_tone', 'defense_budget_tone', 'ai_chips_tone']
