@@ -6,13 +6,10 @@ text 0001104659-26-123389 HTTP Error 403: Forbidden
 text 0001628280-26-073564 HTTP Error 403: Forbidden
 text 0001069258-26-000088 HTTP Error 403: Forbidden
 text 0001069258-26-000085 HTTP Error 403: Forbidden
-text 0001104659-26-122416 HTTP Error 403: Forbidden
 text 0000885725-26-000079 HTTP Error 403: Forbidden
 text 0000885725-26-000076 HTTP Error 403: Forbidden
 text 0000885725-26-000073 HTTP Error 403: Forbidden
 text 0000019617-26-000407 HTTP Error 403: Forbidden
-gdelt oil HTTP Error 429: Too Many Requests
-gdelt conflict HTTP Error 429: Too Many Requests
-gdelt ai_chips HTTP Error 429: Too Many Requests
+gdelt sanctions HTTP Error 429: Too Many Requests
 no decision: next session 2026-12-07 00:00:00
 trading has not started
