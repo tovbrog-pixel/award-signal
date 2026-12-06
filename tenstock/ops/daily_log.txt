@@ -7,8 +7,8 @@ text 0000885725-26-000079 HTTP Error 403: Forbidden
 text 0000885725-26-000076 HTTP Error 403: Forbidden
 text 0000885725-26-000073 HTTP Error 403: Forbidden
 text 0000019617-26-000407 HTTP Error 403: Forbidden
+gdelt conflict HTTP Error 429: Too Many Requests
 gdelt sanctions HTTP Error 429: Too Many Requests
-gdelt fed HTTP Error 429: Too Many Requests
-gdelt ai_chips HTTP Error 429: Too Many Requests
+gdelt defense_budget HTTP Error 429: Too Many Requests
 no decision: next session 2026-12-07 00:00:00
 trading has not started
