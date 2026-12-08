@@ -46,4 +46,4 @@ gdelt oil HTTP Error 429: Too Many Requests
 gdelt conflict HTTP Error 429: Too Many Requests
 gdelt sanctions HTTP Error 429: Too Many Requests
 gdelt fed HTTP Error 429: Too Many Requests
-{"model_A": 9870.17, "model_B": 9870.17, "equal_weight": 9870.17, "sp500": 9979.67}
+{"model_A": 9898.38, "model_B": 9898.38, "equal_weight": 9898.38, "sp500": 9988.5}
