@@ -36,6 +36,7 @@ text 0001045810-26-000090 HTTP Error 403: Forbidden
 text 0001045810-26-000088 HTTP Error 403: Forbidden
 text 0001045810-26-000082 HTTP Error 403: Forbidden
 text 0001628280-26-073564 HTTP Error 403: Forbidden
+text 0001104659-26-135575 HTTP Error 403: Forbidden
 text 0000885725-26-000081 HTTP Error 403: Forbidden
 text 0000885725-26-000079 HTTP Error 403: Forbidden
 text 0000885725-26-000076 HTTP Error 403: Forbidden
@@ -43,7 +44,6 @@ text 0000885725-26-000073 HTTP Error 403: Forbidden
 text 0000019617-26-000424 HTTP Error 403: Forbidden
 text 0000019617-26-000407 HTTP Error 403: Forbidden
 gdelt oil HTTP Error 429: Too Many Requests
-gdelt conflict HTTP Error 429: Too Many Requests
-gdelt sanctions HTTP Error 429: Too Many Requests
-gdelt fed HTTP Error 429: Too Many Requests
-{"model_A": 9898.38, "model_B": 9898.38, "equal_weight": 9898.38, "sp500": 9988.5}
+gdelt defense_budget HTTP Error 429: Too Many Requests
+gdelt ai_chips HTTP Error 429: Too Many Requests
+{"model_A": 9949.96, "model_B": 9949.96, "equal_weight": 9949.96, "sp500": 9990.78}
