@@ -32,10 +32,13 @@ Traceback (most recent call last):
     raise HTTPError(req.full_url, code, msg, hdrs, fp)
 urllib.error.HTTPError: HTTP Error 401: Unauthorized
 fred The read operation timed out
+text 0001045810-26-000101 HTTP Error 403: Forbidden
+text 0001045810-26-000100 HTTP Error 403: Forbidden
 text 0001045810-26-000090 HTTP Error 403: Forbidden
 text 0001045810-26-000088 HTTP Error 403: Forbidden
 text 0001045810-26-000082 HTTP Error 403: Forbidden
 text 0001628280-26-073564 HTTP Error 403: Forbidden
+text 0001104659-26-135657 HTTP Error 403: Forbidden
 text 0001104659-26-135575 HTTP Error 403: Forbidden
 text 0000885725-26-000081 HTTP Error 403: Forbidden
 text 0000885725-26-000079 HTTP Error 403: Forbidden
@@ -43,7 +46,7 @@ text 0000885725-26-000076 HTTP Error 403: Forbidden
 text 0000885725-26-000073 HTTP Error 403: Forbidden
 text 0000019617-26-000424 HTTP Error 403: Forbidden
 text 0000019617-26-000407 HTTP Error 403: Forbidden
-gdelt oil HTTP Error 429: Too Many Requests
+gdelt fed HTTP Error 429: Too Many Requests
 gdelt defense_budget HTTP Error 429: Too Many Requests
 gdelt ai_chips HTTP Error 429: Too Many Requests
-{"model_A": 9949.96, "model_B": 9949.96, "equal_weight": 9949.96, "sp500": 9990.78}
+{"model_A": 10514.61, "model_B": 10514.61, "equal_weight": 10514.61, "sp500": 9992.12}
