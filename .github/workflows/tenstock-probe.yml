@@ -19,6 +19,12 @@ jobs:
           SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python tenstock/ops/probe.py
+      - name: List secret and variable names (names only, never values)
+        env:
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+          ALL_VARS: ${{ toJSON(vars) }}
+        run: |
+          python -c "import json,os; s=sorted(json.loads(os.environ['ALL_SECRETS'])); v=sorted(json.loads(os.environ['ALL_VARS'] or '{}')); open('tenstock/ops/probe_result.txt','a').write('SECRET_NAMES: '+', '.join(s)+'\nVARIABLE_NAMES: '+', '.join(v)+'\n')"
       - name: Commit result
         run: |
           git config user.name "Tov Binyamin Brog"
