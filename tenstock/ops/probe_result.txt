@@ -1,14 +1,14 @@
-probe 2026-12-10T13:01:29.461916Z
+probe 2026-12-17T13:00:44.856140Z
 yahoo_chart: 200 400B
 stooq: 200 400B
 fred_dtb3: ERROR TimeoutError The read operation timed out
 gdelt_doc: ERROR HTTPError HTTP Error 429: Too Many Requests
-google_news_rss: 200 400B
+google_news_rss: ERROR HTTPError HTTP Error 429: Too Many Requests
 sec_submissions: 200 400B
 sec_fulltext: 200 400B
 anthropic: ERROR HTTPError HTTP Error 401: Unauthorized
-run: tenstock probe | in_progress None | started 2026-12-10T13:01:22Z | Probe secrets
-run: tenstock daily | completed success | started 2026-12-10T09:57:57Z | Daily run 2026-12-09
+run: tenstock probe | in_progress None | started 2026-12-17T13:00:38Z | Probe secrets
+run: tenstock daily | completed success | started 2026-12-17T06:34:37Z | Daily run 2026-12-16
    step Set up job: completed success
    step Run actions/checkout@v4: completed success
    step Run actions/setup-python@v5: completed success
@@ -19,55 +19,55 @@ run: tenstock daily | completed success | started 2026-12-10T09:57:57Z | Daily r
    step Post Run actions/checkout@v4: completed success
    step Complete job: completed success
    --- log tail ---
-   2026-12-10T10:11:52.5316795Z text 0000885725-26-000076 HTTP Error 403: Forbidden
-   2026-12-10T10:11:52.5317153Z text 0000885725-26-000073 HTTP Error 403: Forbidden
-   2026-12-10T10:11:52.5317504Z text 0000019617-26-000424 HTTP Error 403: Forbidden
-   2026-12-10T10:11:52.5318012Z text 0000019617-26-000407 HTTP Error 403: Forbidden
-   2026-12-10T10:11:52.5318366Z gdelt oil HTTP Error 429: Too Many Requests
-   2026-12-10T10:11:52.5318734Z gdelt conflict HTTP Error 429: Too Many Requests
-   2026-12-10T10:11:52.5319128Z gdelt sanctions HTTP Error 429: Too Many Requests
-   2026-12-10T10:11:52.5319524Z gdelt defense_budget HTTP Error 429: Too Many Requests
-   2026-12-10T10:11:52.5319995Z {"model_A": 10514.61, "model_B": 10514.61, "equal_weight": 10514.61, "sp500": 9992.12}
-   2026-12-10T10:11:52.5912467Z ##[group]Run git config user.name "Tov Binyamin Brog"
-   2026-12-10T10:11:52.5912805Z [36;1mgit config user.name "Tov Binyamin Brog"[0m
-   2026-12-10T10:11:52.5913151Z [36;1mgit config user.email "283112438+tovbrog-pixel@users.noreply.github.com"[0m
-   2026-12-10T10:11:52.5913662Z [36;1mmkdir -p tenstock/data && touch tenstock/data/.keep && git add -f tenstock/data tenstock/ops/daily_log.txt[0m
-   2026-12-10T10:11:52.5914188Z [36;1mgit commit -q -m "Daily run $(TZ=America/New_York date +%F)" || echo "nothing to commit"[0m
-   2026-12-10T10:11:52.5914561Z [36;1mgit pull --rebase -X theirs -q && git push[0m
-   2026-12-10T10:11:52.5943704Z shell: /usr/bin/bash -e {0}
-   2026-12-10T10:11:52.5943918Z env:
-   2026-12-10T10:11:52.5944136Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
-   2026-12-10T10:11:52.5944478Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
-   2026-12-10T10:11:52.5944830Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
-   2026-12-10T10:11:52.5945156Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
-   2026-12-10T10:11:52.5945485Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
-   2026-12-10T10:11:52.5945840Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
-   2026-12-10T10:11:52.5946099Z ##[endgroup]
-   2026-12-10T10:11:58.0468091Z To https://github.com/tovbrog-pixel/award-signal
-   2026-12-10T10:11:58.0468524Z    242e2b8..91aed0e  main -> main
-   2026-12-10T10:11:58.0614682Z Post job cleanup.
-   2026-12-10T10:11:58.1543299Z (node:2543) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
-   2026-12-10T10:11:58.1544692Z (Use `node --trace-deprecation ...` to show where the warning was created)
-   2026-12-10T10:11:58.1701395Z Post job cleanup.
-   2026-12-10T10:11:58.2458362Z [command]/usr/bin/git version
-   2026-12-10T10:11:58.2506947Z git version 2.56.1
-   2026-12-10T10:11:58.2539732Z Temporarily overriding HOME='/home/runner/work/_temp/36969d03-f86f-483e-82fc-763c7547ee16' before making global git config changes
-   2026-12-10T10:11:58.2540642Z Adding repository directory to the temporary git global config as a safe directory
-   2026-12-10T10:11:58.2544365Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/award-signal/award-signal
-   2026-12-10T10:11:58.2609381Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
-   2026-12-10T10:11:58.2613687Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
-   2026-12-10T10:11:58.2985498Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
-   2026-12-10T10:11:58.3005424Z http.https://github.com/.extraheader
-   2026-12-10T10:11:58.3017713Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
-   2026-12-10T10:11:58.3056656Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.ht
-   2026-12-10T10:11:58.3406352Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
-   2026-12-10T10:11:58.3437352Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
-   2026-12-10T10:11:58.3809001Z Cleaning up orphan processes
-   2026-12-10T10:11:58.4137647Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see:
-run: tenstock daily | completed success | started 2026-12-09T21:40:28Z | Daily run 2026-12-09
-run: tenstock daily | completed success | started 2026-12-09T06:07:16Z | Daily run 2026-12-08
-run: tenstock daily | completed success | started 2026-12-08T19:01:10Z | Daily run 2026-12-07
-run: tenstock daily | completed success | started 2026-12-08T04:37:05Z | Daily run 2026-12-07
-run: tenstock daily | completed success | started 2026-12-07T14:11:28Z | Probe result
-run: tenstock probe | completed success | started 2026-12-07T13:01:01Z | Probe secrets
+   2026-12-17T06:47:25.5484978Z text 0000885725-26-000081 HTTP Error 403: Forbidden
+   2026-12-17T06:47:25.5485333Z text 0000885725-26-000079 HTTP Error 403: Forbidden
+   2026-12-17T06:47:25.5485869Z text 0000885725-26-000076 HTTP Error 403: Forbidden
+   2026-12-17T06:47:25.5486232Z text 0000885725-26-000073 HTTP Error 403: Forbidden
+   2026-12-17T06:47:25.5486607Z text 0001193125-26-497514 HTTP Error 403: Forbidden
+   2026-12-17T06:47:25.5486954Z text 0000019617-26-000424 HTTP Error 403: Forbidden
+   2026-12-17T06:47:25.5487302Z text 0000019617-26-000407 HTTP Error 403: Forbidden
+   2026-12-17T06:47:25.5487673Z gdelt conflict HTTP Error 429: Too Many Requests
+   2026-12-17T06:47:25.5488116Z {"model_A": 10100.5, "model_B": 10100.5, "equal_weight": 10100.5, "sp500": 9893.48}
+   2026-12-17T06:47:25.6327001Z ##[group]Run git config user.name "Tov Binyamin Brog"
+   2026-12-17T06:47:25.6327358Z [36;1mgit config user.name "Tov Binyamin Brog"[0m
+   2026-12-17T06:47:25.6327720Z [36;1mgit config user.email "283112438+tovbrog-pixel@users.noreply.github.com"[0m
+   2026-12-17T06:47:25.6328253Z [36;1mmkdir -p tenstock/data && touch tenstock/data/.keep && git add -f tenstock/data tenstock/ops/daily_log.txt[0m
+   2026-12-17T06:47:25.6328807Z [36;1mgit commit -q -m "Daily run $(TZ=America/New_York date +%F)" || echo "nothing to commit"[0m
+   2026-12-17T06:47:25.6329224Z [36;1mgit pull --rebase -X theirs -q && git push[0m
+   2026-12-17T06:47:25.6358831Z shell: /usr/bin/bash -e {0}
+   2026-12-17T06:47:25.6359044Z env:
+   2026-12-17T06:47:25.6359266Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+   2026-12-17T06:47:25.6359636Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+   2026-12-17T06:47:25.6359981Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+   2026-12-17T06:47:25.6360360Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+   2026-12-17T06:47:25.6360667Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+   2026-12-17T06:47:25.6360963Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+   2026-12-17T06:47:25.6361233Z ##[endgroup]
+   2026-12-17T06:47:27.8860928Z To https://github.com/tovbrog-pixel/award-signal
+   2026-12-17T06:47:27.8861294Z    02b01af..0b102bc  main -> main
+   2026-12-17T06:47:27.9115838Z Post job cleanup.
+   2026-12-17T06:47:28.0109931Z (node:2449) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+   2026-12-17T06:47:28.0110526Z (Use `node --trace-deprecation ...` to show where the warning was created)
+   2026-12-17T06:47:28.0541168Z Post job cleanup.
+   2026-12-17T06:47:28.1291921Z [command]/usr/bin/git version
+   2026-12-17T06:47:28.1329714Z git version 2.56.1
+   2026-12-17T06:47:28.1359286Z Temporarily overriding HOME='/home/runner/work/_temp/bedec43f-b427-401c-8ce4-b15da44c4c2f' before making global git config changes
+   2026-12-17T06:47:28.1360614Z Adding repository directory to the temporary git global config as a safe directory
+   2026-12-17T06:47:28.1363551Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/award-signal/award-signal
+   2026-12-17T06:47:28.1400413Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+   2026-12-17T06:47:28.1433527Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+   2026-12-17T06:47:28.1720575Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+   2026-12-17T06:47:28.1744188Z http.https://github.com/.extraheader
+   2026-12-17T06:47:28.1759528Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+   2026-12-17T06:47:28.1806914Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.ht
+   2026-12-17T06:47:28.2130788Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+   2026-12-17T06:47:28.2169741Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+   2026-12-17T06:47:28.2588785Z Cleaning up orphan processes
+   2026-12-17T06:47:28.2899311Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see:
+run: tenstock daily | completed success | started 2026-12-17T00:36:31Z | Daily run 2026-12-16
+run: tenstock daily | completed success | started 2026-12-16T17:33:42Z | Daily run 2026-12-16
+run: tenstock daily | completed success | started 2026-12-16T06:06:28Z | Daily run 2026-12-15
+run: tenstock daily | completed success | started 2026-12-15T12:11:53Z | Daily run 2026-12-14
+run: tenstock daily | completed success | started 2026-12-14T14:53:04Z | Daily run 2026-12-13
+run: tenstock daily | completed success | started 2026-12-13T22:13:54Z | Daily run 2026-12-13
 secrets: anthropic=no sec_contact=no
