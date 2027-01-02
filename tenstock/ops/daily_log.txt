@@ -42,8 +42,7 @@ text 0001104659-26-135575 HTTP Error 403: Forbidden
 text 0000885725-26-000081 HTTP Error 403: Forbidden
 text 0001193125-26-497514 HTTP Error 403: Forbidden
 text 0000019617-26-000424 HTTP Error 403: Forbidden
-gdelt conflict HTTP Error 429: Too Many Requests
+gdelt oil HTTP Error 429: Too Many Requests
 gdelt sanctions HTTP Error 429: Too Many Requests
 gdelt fed HTTP Error 429: Too Many Requests
-gdelt ai_chips HTTP Error 429: Too Many Requests
 {"model_A": 10315.27, "model_B": 10315.27, "equal_weight": 10315.27, "sp500": 9995.56}
